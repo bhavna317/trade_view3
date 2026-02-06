@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>EZPW Price</title>
+</head>
+<body>
+
+  <button onclick="loadPrice()">Get EZPW Price</button>
+  <div id="price"></div>
+
+  <script>
+    function loadPrice() {
+      // 👇 PUT YOUR TWELVE DATA API KEY HERE
+      const API_KEY = "da683526bd9f49c1bd3699be956c9aa2";
+      const SYMBOL = "EZPW";
+
+     // fetch(https://api.twelvedata.com/quote?symbol=${SYMBOL}&apikey=${API_KEY})
+	    fetch(https://api.twelvedata.com/price?symbol=${SYMBOL}&apikey=${API_KEY})
+	  
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === "error") {
+            throw new Error(data.message);
+          }
+
+          document.getElementById("price").textContent =
+            EZPW: $${Number(data.close).toFixed(2)};
+        })
+        .catch(err => {
+          document.getElementById("price").textContent =
+            "Error: " + err.message;
+        });
+    }
+  </script>
+
+
+
+</body>
+</html>
